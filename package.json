@@ -1,0 +1,77 @@
+{
+  "name": "@messageglobe/sdk",
+  "version": "1.0.0",
+  "description": "Official MessageGlobe Node.js SDK — send SMS via the REST API and email via SMTP. Framework-agnostic, TypeScript-first.",
+  "keywords": [
+    "messageglobe",
+    "sms",
+    "email",
+    "smtp",
+    "rest",
+    "sdk",
+    "messaging"
+  ],
+  "homepage": "https://messageglobe.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Message-Globe/messageglobe-nodejs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Message-Globe/messageglobe-nodejs/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "MessageGlobe",
+    "url": "https://messageglobe.com"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.it.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "npm run typecheck",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/nodemailer": "^6.4.15",
+    "@vitest/coverage-v8": "^2.1.9",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
